@@ -1,0 +1,220 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  margin-bottom: 10px;
+}
+
+/* Theme button above the search bar */
+#theme-toggler {
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(90deg, #ff6a00, #ee0979);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 15px;
+}
+
+#theme-toggler:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Search form */
+#search-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+/* Search input */
+#search-input {
+  padding: 10px 15px;
+  font-size: 1rem;
+  min-width: 150px;
+  max-width: 100%;
+  flex-grow: 1;
+  border: 2px solid #1a73e8;
+  border-radius: 25px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+#search-input:focus {
+  border-color: #ff6a00;
+  box-shadow: 0 0 8px rgba(255,106,0,0.5);
+}
+
+/* Search & Clear buttons */
+#search-form button[type="submit"],
+#clear-btn {
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+}
+
+/* Search button gradient */
+#search-form button[type="submit"] {
+  background: linear-gradient(90deg, #1a73e8, #4285f4);
+}
+
+#search-form button[type="submit"]:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(26,115,232,0.4);
+}
+
+/* Clear button gradient */
+#clear-btn {
+  background: linear-gradient(90deg, #ff4b2b, #ff416c);
+  opacity: 0;
+}
+
+#clear-btn.show {
+  opacity: 1;
+}
+
+#clear-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(255,65,108,0.4);
+}
+
+/* Search result */
+#search-result {
+  margin-top: 20px;
+}
+
+/* Dark mode */
+body.dark-mode {
+  background-color: #121212;
+  color: #f9f9f9;
+}
+
+body.dark-mode input,
+body.dark-mode button {
+  background-color: #1e1e1e;
+  color: #f9f9f9;
+  border: 1px solid #333;
+}
+
+/* Footer */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(90deg, #1a73e8, #4285f4);
+  background-size: 200% 200%;
+  color: white;
+  text-align: center;
+  padding: 12px 0;
+  font-family: 'Arial', sans-serif;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0);
+  z-index: 1000;
+  animation: floatBounceShadow 1.2s forwards, gradientShift 6s ease infinite;
+}
+
+.footer .creator-name {
+  font-weight: bold;
+  color: #fff;
+  position: relative;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.footer .creator-name:hover {
+  color: #ffeb3b;
+  text-shadow: 0 0 8px #ffeb3b, 0 0 15px #ffeb3b, 0 0 20px #ffeb3b;
+}
+
+.footer .creator-name::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: #ffeb3b;
+  transition: width 0.3s;
+}
+
+.footer .creator-name:hover::after {
+  width: 100%;
+}
+
+@keyframes floatBounceShadow {
+  0% { bottom: -50px; opacity: 0; box-shadow: 0 -2px 10px rgba(0,0,0,0);}
+  60% { bottom: 10px; opacity: 1; box-shadow: 0 -5px 15px rgba(0,0,0,0.25);}
+  80% { bottom: -5px; box-shadow: 0 -3px 12px rgba(0,0,0,0.2);}
+  100% { bottom: 0; box-shadow: 0 -4px 14px rgba(0,0,0,0.22);}
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Result items */
+.result-item {
+  margin-bottom: 20px;
+  padding: 10px;
+  border-left: 4px solid #1a73e8;
+  border-radius: 8px;
+  background-color: rgba(26,115,232,0.05);
+}
+
+/* Media queries for smaller screens */
+@media (max-width: 640px) {
+  #search-form {
+    flex-direction: column;
+    padding-right: 40px;
+  }
+
+  #search-form button,
+  #search-input {
+    width: 100% !important;
+    /* align-items: center; */
+    /* margin-right: 200px; */
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 { font-size: 1.5rem; }
+  #theme-toggler { font-size: 0.9rem; padding: 6px 12px; }
+  #search-form button, #search-input { font-size: 0.9rem; padding: 8px; }
+  .footer { font-size: 0.85rem; padding: 8px 0; }
+}
+
+.container{
+  margin-top: 50px;
+}
+
+#search-form {
+  margin-top: 20px;
+  padding-right: 40px;
+}
+
